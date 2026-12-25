@@ -1,0 +1,28 @@
+
+services:
+  web:
+    build: .
+    container_name: cycle_exam_web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mariadb:10.4.32
+    container_name: cycle_exam_db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - cycle_exam_mariadb_data:/var/lib/mysql
+
+volumes:
+  cycle_exam_mariadb_data:
+    name: cycle_exam_mariadb_data
